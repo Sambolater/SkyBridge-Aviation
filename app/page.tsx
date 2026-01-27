@@ -1,6 +1,8 @@
 import Image from 'next/image';
 import { Plane, Clock, Shield, Globe, Users, Zap, ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
 import QuoteForm from './components/QuoteForm';
+import FlightCalculator from './components/FlightCalculator';
+import FleetGallery from './components/FleetGallery';
 
 // Affiliate links
 const AFFILIATE_LINKS = {
@@ -151,6 +153,12 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Flight Calculator */}
+      <FlightCalculator />
+
+      {/* Fleet Gallery */}
+      <FleetGallery />
 
       {/* Fleet Section */}
       <section id="fleet" className="py-24 bg-navy-950">
