@@ -1,0 +1,9 @@
+# Robots.txt for SkyBridge Aviation
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://skybridge-aviation.vercel.app/sitemap.xml
+
+# Crawl-delay for polite crawlers
+Crawl-delay: 1
