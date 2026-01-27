@@ -507,9 +507,12 @@ export default function Home() {
               © {new Date().getFullYear()} SkyBridge Aviation. All rights reserved.
             </p>
             <div className="flex gap-6 text-sm text-navy-500">
-              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
-              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
-              <a href="#" className="hover:text-white transition-colors">Cookie Policy</a>
+              {/* TODO: NEEDS PRIVACY PAGE - Create /privacy route */}
+              <span className="cursor-default">Privacy Policy</span>
+              {/* TODO: NEEDS TERMS PAGE - Create /terms route */}
+              <span className="cursor-default">Terms of Service</span>
+              {/* TODO: NEEDS COOKIE PAGE - Create /cookies route */}
+              <span className="cursor-default">Cookie Policy</span>
             </div>
           </div>
         </div>
