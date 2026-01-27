@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { Plane, Clock, Shield, Globe, Users, Zap, ArrowRight, Phone, Mail, MapPin } from 'lucide-react';
+import QuoteForm from './components/QuoteForm';
 
 // Affiliate links
 const AFFILIATE_LINKS = {
@@ -307,119 +308,7 @@ export default function Home() {
             </div>
             
             <div className="bg-navy-900/90 backdrop-blur-sm border border-navy-700/50 p-8 lg:p-10">
-              <form 
-                action={AFFILIATE_LINKS.villiers}
-                method="GET"
-                className="space-y-6"
-              >
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-navy-300 mb-2">First Name</label>
-                    <input 
-                      type="text" 
-                      name="firstName"
-                      required
-                      className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white placeholder:text-navy-500 focus:outline-none focus:border-gold-500 transition-colors"
-                      placeholder="John"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-navy-300 mb-2">Last Name</label>
-                    <input 
-                      type="text"
-                      name="lastName"
-                      required
-                      className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white placeholder:text-navy-500 focus:outline-none focus:border-gold-500 transition-colors"
-                      placeholder="Smith"
-                    />
-                  </div>
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-navy-300 mb-2">Email</label>
-                  <input 
-                    type="email"
-                    name="email"
-                    required
-                    className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white placeholder:text-navy-500 focus:outline-none focus:border-gold-500 transition-colors"
-                    placeholder="john@example.com"
-                  />
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-navy-300 mb-2">Phone</label>
-                  <input 
-                    type="tel"
-                    name="phone"
-                    className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white placeholder:text-navy-500 focus:outline-none focus:border-gold-500 transition-colors"
-                    placeholder="+1 (555) 123-4567"
-                  />
-                </div>
-                
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-navy-300 mb-2">Departure City</label>
-                    <input 
-                      type="text"
-                      name="departure"
-                      required
-                      className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white placeholder:text-navy-500 focus:outline-none focus:border-gold-500 transition-colors"
-                      placeholder="New York"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-navy-300 mb-2">Destination</label>
-                    <input 
-                      type="text"
-                      name="destination"
-                      required
-                      className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white placeholder:text-navy-500 focus:outline-none focus:border-gold-500 transition-colors"
-                      placeholder="London"
-                    />
-                  </div>
-                </div>
-                
-                <div className="grid sm:grid-cols-2 gap-6">
-                  <div>
-                    <label className="block text-sm font-medium text-navy-300 mb-2">Travel Date</label>
-                    <input 
-                      type="date"
-                      name="date"
-                      className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-navy-300 mb-2">Passengers</label>
-                    <select 
-                      name="passengers"
-                      className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white focus:outline-none focus:border-gold-500 transition-colors"
-                    >
-                      {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, '10+'].map((num) => (
-                        <option key={num} value={num}>{num}</option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-                
-                <div>
-                  <label className="block text-sm font-medium text-navy-300 mb-2">Additional Details</label>
-                  <textarea 
-                    name="details"
-                    rows={3}
-                    className="w-full bg-navy-800 border border-navy-700 px-4 py-3 text-white placeholder:text-navy-500 focus:outline-none focus:border-gold-500 transition-colors resize-none"
-                    placeholder="Tell us about your trip requirements..."
-                  />
-                </div>
-                
-                <button type="submit" className="btn-primary w-full">
-                  Get My Free Quote <ArrowRight className="ml-2 w-4 h-4" />
-                </button>
-                
-                <p className="text-xs text-navy-500 text-center">
-                  By submitting, you agree to receive quotes from our partner operators. 
-                  Your information is secure and will never be sold.
-                </p>
-              </form>
+              <QuoteForm />
             </div>
           </div>
         </div>
