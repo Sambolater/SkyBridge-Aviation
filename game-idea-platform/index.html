@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GameForge - Instant Game Generator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Landing / Idea Submission Screen -->
+  <div id="screen-submit" class="screen active">
+    <header>
+      <h1>GameForge</h1>
+      <p class="tagline">Describe your game idea. We'll build it instantly.</p>
+    </header>
+
+    <div class="idea-form">
+      <textarea id="idea-input" placeholder="Describe your 2D game idea...&#10;&#10;Examples:&#10;- A space shooter where you dodge asteroids and collect power-ups&#10;- A platformer where a cat jumps between floating islands&#10;- A breakout game with neon bricks and gravity power-ups&#10;- A dodge game where you avoid falling swords as a knight" rows="6"></textarea>
+
+      <div class="options-row">
+        <div class="option-group">
+          <label for="difficulty-select">Difficulty</label>
+          <select id="difficulty-select">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+        <div class="option-group">
+          <label for="theme-select">Visual Theme</label>
+          <select id="theme-select">
+            <option value="retro">Retro / Pixel</option>
+            <option value="neon" selected>Neon / Glow</option>
+            <option value="minimal">Minimal / Clean</option>
+            <option value="nature">Nature / Organic</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="generate-btn" onclick="startGeneration()">Generate My Game</button>
+    </div>
+
+    <div class="recent-ideas">
+      <h3>Recent Creations</h3>
+      <div id="history-list" class="history-list">
+        <p class="empty-state">No games created yet. Be the first!</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading / Generation Screen -->
+  <div id="screen-loading" class="screen">
+    <div class="loading-container">
+      <div class="spinner"></div>
+      <h2 id="loading-text">Analyzing your idea...</h2>
+      <div class="progress-bar">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+      <div id="loading-steps" class="loading-steps">
+        <div class="step" id="step-1">Parsing game concept</div>
+        <div class="step" id="step-2">Choosing game engine</div>
+        <div class="step" id="step-3">Generating assets</div>
+        <div class="step" id="step-4">Assembling game</div>
+        <div class="step" id="step-5">Final polish</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Play Screen -->
+  <div id="screen-game" class="screen">
+    <div class="game-header">
+      <button class="back-btn" onclick="goBack()">Back</button>
+      <h2 id="game-title">Your Game</h2>
+      <div class="game-controls-info">
+        <span id="controls-hint">Arrow keys to move</span>
+      </div>
+    </div>
+
+    <div class="game-area">
+      <canvas id="game-canvas" width="800" height="500"></canvas>
+      <div id="game-overlay" class="game-overlay hidden">
+        <div class="overlay-content">
+          <h2 id="overlay-title">Game Over</h2>
+          <p id="overlay-score">Score: 0</p>
+          <button onclick="restartGame()">Play Again</button>
+          <button onclick="goBack()">New Idea</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-stats">
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="stat-score">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Lives</span>
+        <span class="stat-value" id="stat-lives">3</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Level</span>
+        <span class="stat-value" id="stat-level">1</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="engine.js"></script>
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
